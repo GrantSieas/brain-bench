@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brain bench</title>
+<meta name="claude:search" content="Beginner electronics course and Arduino breadboard simulator. Twelve hands-on lessons cover current, breadboards, buttons, sensors, code, screens, sound and motors. Then wire an Uno on a yellow workbench: night light, traffic light, piano, light theremin, safe cracker, two-player duel, LED-screen art and games, screens that react to music, a colour screen, a robotic arm, a two-wheeled robot, brain tasks such as Stroop, and a free build mode with your own rules. Watch current flow, hunt surprise faults, then build it for real. Like Tinkercad Circuits or Wokwi.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;650&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="home" hidden></div>
+<div id="app">
+<header id="side">
+  <button id="fold" aria-expanded="true" aria-controls="nav"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="2.5" width="17" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7.5 3v14" stroke="currentColor" stroke-width="2"/><path class="arrow" d="M14.5 7l-3 3 3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Hide the list</span></button>
+  <div><h1><a href="#home" title="Welcome page">Brain bench</a></h1><p>Learn electronics by building things. Wire each one here, see why it works, then make it on your desk with an Arduino starter kit.</p></div>
+  <button id="menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2.2"/></svg><span>All lessons and builds</span></button>
+  <nav id="nav" aria-label="Lessons and builds"></nav>
+</header>
+
+<main>
+<section id="lesson" class="mat" hidden>
+  <div class="side"><h2 id="lT"></h2><div id="lP"></div></div>
+  <div id="demo"></div>
+</section>
+<section id="lwhy" class="two" hidden>
+  <div><h2>Why it matters</h2><p id="lW"></p><p id="lNext"></p></div>
+  <div><h2>Check yourself</h2><div id="quiz"></div></div>
+</section>
+<section id="bench" class="mat">
+  <div class="side">
+    <h2 id="mName"></h2>
+    <p id="mBrief"></p>
+    <p id="mNeeds"></p>
+    <p id="mKit"></p>
+    <p id="mWarn" class="warn" hidden></p>
+    <div id="mSteps"></div>
+    <div id="free" class="fb" hidden>
+      <h3>Your boards</h3><div class="row" id="fbTabs" role="group" aria-label="Your boards"></div>
+      <label for="fbName">Name <input id="fbName" maxlength="40" autocomplete="off"></label><button id="fbDel">Delete this board</button>
+      <div id="fbEx"><h3>Start from an example</h3><div class="row"></div></div>
+    </div>
+    <div class="checks"><h3>The board says</h3><ul id="mChecks" aria-live="polite"></ul></div>
+    <div id="fx" aria-live="polite" hidden></div>
+    <div id="ruleBox" class="fb" hidden><h3>What it should do</h3><ol id="rules"></ol><button id="fbAdd" class="main">Add a rule</button></div>
+    <div id="mDone" aria-live="polite"></div>
+  </div>
+  <div class="work">
+    <div class="runbar"><button id="run" class="main">Run sketch</button><button id="again">Reset</button><p id="status" aria-live="polite"></p></div>
+    <div id="which" hidden><span id="whichL">Sketch to load</span><div class="row" id="sks" role="group" aria-labelledby="whichL"></div></div>
+    <p id="where">Point at a hole to see what it connects to.</p>
+    <div class="scroll" id="boardWrap"><svg id="board" viewBox="0 0 1080 468" tabindex="0" role="application" aria-label="Arduino Uno and breadboard"></svg></div>
+    <div id="read"></div>
+    <div id="floor" hidden><svg id="flArt" viewBox="0 0 300 180" role="img" aria-label="The robot on the floor, seen from above"></svg>
+      <p id="flMsg" aria-live="polite"></p>
+      <div class="row"><button id="flRun" class="main">Run sketch</button><button id="flPress">Press the robot’s button</button><button id="flBatt" aria-pressed="true">Battery is on</button><button id="flStand"></button><button id="flHome">Put it back at the start</button><button id="flMix">Move the boxes</button><label for="flHand">Hand distance <input type="range" id="flHand" min="3" max="120" value="60"><strong id="flCm">60 cm</strong></label></div></div>
+    <div id="ledc" hidden><span id="ledL">Screen colour</span><div class="row swatches" id="leds" role="group" aria-labelledby="ledL"></div><p class="small">On a real build you choose this when you buy the screen. The wiring and the code stay the same.</p></div>
+    <div id="room" hidden><span id="roomL">Sound in the room</span><div class="row" id="songs" role="group" aria-labelledby="roomL"></div><label for="vol">Volume <input type="range" id="vol" min="0" max="100" value="70"></label><input type="file" id="song" accept="audio/*" hidden><p id="songMsg" class="small" aria-live="polite"></p></div>
+    <p id="trace" aria-live="off"></p>
+    <div id="tools" role="toolbar" aria-label="Parts and tools"></div>
+    <div id="extras" hidden><button id="fbServo">Bring out two servos</button></div>
+    <div class="row edit"><span id="sel"></span>
+      <button id="undo">Undo</button><button id="redo">Redo</button><button id="reset">Start over</button><button id="flow" aria-pressed="true">Hide current</button><button id="sound" aria-pressed="true">Sound on</button></div>
+    <details><summary>Place parts by typing hole names</summary>
+      <form id="typed" class="row"><label>From <input id="tFrom" size="6" autocomplete="off" placeholder="D9"></label><label>To <input id="tTo" size="6" autocomplete="off" placeholder="i5"></label><button>Place chosen part</button></form>
+      <p class="small">Holes are a1 to j30. Rails are T+1, T-1, B+1 and B-1. Pins are D0 to D13, A0 to A5, 5V and GND. A capital letter means a pin, so D9 is a pin and d9 is a hole.<span id="sHelp"></span></p></details>
+  </div>
+</section>
+
+<section id="shop" class="two" hidden>
+  <div><h2>Make the real one</h2><p id="shopP"></p><div id="stages"></div></div>
+  <div id="shopPic"></div>
+</section>
+
+<section id="draw" class="two" hidden>
+  <div><h2>Draw your pictures</h2><p>Click or drag across the lights. Each row turns into the number beside it, and those numbers go straight into the sketch.</p>
+    <div class="row" id="picTabs" role="group" aria-label="Which picture"></div>
+    <div class="row"><button id="picInv">Invert</button><button id="picClr">Clear</button><button id="picBack">Put the original back</button></div></div>
+  <div id="padBox"></div>
+</section>
+
+<section id="paint" class="two" hidden>
+  <div><h2>Paint your picture</h2><p>Pick a colour, then click or drag across the lights. Each light becomes one letter, and those letters go straight into the sketch.</p>
+    <div class="row swatches" id="inks" role="group" aria-label="Paint colour"></div>
+    <div class="row"><button id="inkClr">Clear</button><button id="inkBack">Put the original back</button></div></div>
+  <div id="inkBox"></div>
+</section>
+
+<section id="learn" class="two">
+  <div id="ideaBox"><h2 id="iT"></h2><p id="iP"></p><div id="ohm"></div></div>
+  <div id="clinicBox"><h2 id="cT"></h2><p id="cP"></p><h3>Take it further</h3><p id="cM"></p></div>
+</section>
+
+<section id="code" class="two">
+  <div><div class="row head"><h2>Sketch</h2><button id="copy">Copy sketch</button></div>
+    <p id="codeP">This is the real Arduino code. Change the boxed numbers and both versions change.</p>
+    <pre id="src" tabindex="0"></pre></div>
+  <div><h2>What the code does</h2><p>Pick a part to see it light up in the sketch.</p><div id="explain"></div></div>
+</section>
+
+<section id="outp" class="two">
+  <div><h2>Serial monitor</h2><p>What the board sends back to your computer while the sketch runs.</p><pre id="serial" tabindex="0" aria-label="Serial output"></pre></div>
+  <div id="results"></div>
+</section>
+
+<section id="desk" class="two">
+  <div><h2>Build it on your desk</h2><p>This list follows the board above, hole for hole. Keep the USB cable unplugged until every part is in.</p><p id="listNote"><strong>The circuit above is not finished, so this list is not either.</strong></p><ol id="list"></ol></div>
+  <div><h2 id="loadT">Load it and compare</h2>
+    <ol class="plain"><li>In the Arduino IDE, paste the sketch, choose Arduino Uno and its port, then upload.</li><li>Open the Serial Monitor and set it to 115200 baud.</li><li id="deskPaste">Do a run, then paste the output here. It joins the chart as “On your desk”.</li></ol>
+    <div id="pasteBox"><label for="paste">Output from your real board</label><textarea id="paste" rows="7" spellcheck="false" placeholder="rt_ms,231.4"></textarea><p id="pasteMsg" class="small" aria-live="polite"></p></div>
+    <p id="deskNote" class="small" hidden>If your picture comes out sideways or mirrored, the wiring is fine. Makers mount these screens in different directions, so try turning the module round.</p>
+    <p id="rgbNote" class="small" hidden><b>Before you upload,</b> open Tools, then Manage Libraries in the Arduino IDE, and install FastLED. It’s free. If the picture comes out sideways, turn the module round. If only every other row is backwards, set ZIGZAG to 1 in the sketch.</p>
+    <p id="micNote" class="small" hidden>If every bar sits at the top on a real build, the microphone is amplifying too much. Join its GAIN pin to VCC for the lowest setting.</p>
+    <p id="botNote" class="small" hidden>Keep the battery switch off and the wheels off the ground while the USB cable is in. On cheap driver boards the pin order can differ, so go by the names printed on yours. No extra library is needed.</p>
+    <p id="armNote" class="small" hidden>The four knobs start wherever you left them, so turn them all to the middle before you switch on. The Servo library already comes with the Arduino IDE.</p>
+    <p class="small">If a rail on your breadboard is the other way up, follow its + and − marks. <span id="noNorms">These tasks are for learning electronics. They have no norms and cannot assess anyone.</span></p></div>
+</section>
+
+<section id="meterHelp" class="two">
+  <div><h2>Find the fault</h2><p>The board above has one fault. Follow the evidence, change as little as you can, and stop when every line under “The board says” is ticked.</p><div id="clues"></div></div>
+  <div><h2>Using the meter</h2><p>Pick Meter from the tray. Click once for the red probe and again for the black one. The reading is the voltage between them.</p><p>Put black on ground and leave it there. Then walk red along the path the current should take. The fault sits between the last good reading and the first bad one.</p></div>
+</section>
+</main>
+</div>
+<div id="tip" role="status" hidden></div>
+<script src="engine.js"></script>
+<script src="missions.js"></script>
+<script src="fun.js"></script>
+<script src="notes.js"></script>
+<script src="lessons.js"></script>
+<script src="screen.js"></script>
+<script src="makers.js"></script>
+<script src="colour.js"></script>
+<script src="robot.js"></script>
+<script src="stroop.js"></script>
+<script src="free.js"></script>
+<script src="fault.js"></script>
+<script src="home.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
